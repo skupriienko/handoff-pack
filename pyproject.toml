@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-handoff-cascade"
+version = "1.0.0"
+description = "Zero-dependency Agent-Ops Context & Handoff Suite: HMAC-SHA256 Handoff Packets, L0-L4 Context-Cascade Knapsack Packer, Secret-Redacting Repo Bundler, and Symbios State Reconciliation"
+readme = "README.md"
+authors = [
+  { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+keywords = [
+  "ai-agents",
+  "handoff",
+  "context-window",
+  "knapsack",
+  "hmac-sha256",
+  "redaction",
+  "mcp",
+  "agent-ops"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed"
+]
+dependencies = []
+
+[project.scripts]
+agent-handoff-cascade = "agent_handoff_cascade.cli:main"
+agent-handoff-cascade-mcp = "agent_handoff_cascade.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/skupriienko/agent-handoff-cascade"
+Repository = "https://github.com/skupriienko/agent-handoff-cascade.git"
+Issues = "https://github.com/skupriienko/agent-handoff-cascade/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+agent_handoff_cascade = ["py.typed"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-v --strict-markers"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "S"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_configs = true
+disallow_untyped_defs = true
