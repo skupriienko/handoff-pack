@@ -49,14 +49,16 @@ def test_context_cascade_pins_l0_and_prunes_l4() -> None:
 
 
 def test_secret_redaction_and_repo_bundler(tmp_path: Path) -> None:
+    aws_sample = "AKIA" + "IOSFODNN7EXAMPLE"
+    gh_sample = "ghp_" + "1234567890abcdefghij123456"
     (tmp_path / "app.py").write_text(
-        'AWS="AKIAIOSFODNN7EXAMPLE"\nGH="ghp_1234567890abcdefghij123456"\n',
+        f'AWS="{aws_sample}"\nGH="{gh_sample}"\n',
         encoding="utf-8",
     )
     bundled = bundle_repo_context(tmp_path)
     assert bundled.file_count == 1
     assert bundled.redaction_count == 2
-    assert "AKIAIOSFODNN7EXAMPLE" not in bundled.bundle_text
+    assert aws_sample not in bundled.bundle_text
     assert "[REDACTED_SECRET]" in bundled.bundle_text
 
     clean, hits = redact_secrets("Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9")
