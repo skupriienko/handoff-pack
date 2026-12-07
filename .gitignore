@@ -1,21 +1,35 @@
+# Python
 __pycache__/
 *.py[cod]
+*$py.class
 *.so
 *.egg-info/
+.installed.cfg
+*.egg
 dist/
 build/
+develop-eggs/
+eggs/
+sdist/
+wheels/
+.Python
+
+# Testing & Linters
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
-.venv/
-.DS_Store
-
-# Verification & Build Artifacts
 .hypothesis/
 .coverage
-coverage.xml
-mutants/
-.mutmut-cache
-*.db
-*.sqlite
-*.sqlite3
+htmlcov/
+
+# Rust
+target/
+rust/target/
+
+# Environment & IDE
+.env
+.venv/
+venv/
+.DS_Store
+.vscode/
+.idea/
