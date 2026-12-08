@@ -5,9 +5,9 @@ from __future__ import annotations
 import io
 import json
 
-from agent_handoff_cascade.engine import detect_handoff_cycles, pack_context_cascade, redact_secrets
-from agent_handoff_cascade.mcp_server import MAX_MESSAGE_BYTES, serve_stdio
-from agent_handoff_cascade.models import CascadeLayer, ContextItem
+from handoff_pack.engine import detect_handoff_cycles, pack_context_cascade, redact_secrets
+from handoff_pack.mcp_server import MAX_MESSAGE_BYTES, serve_stdio
+from handoff_pack.models import CascadeLayer, ContextItem
 
 
 def test_fuzz_extreme_budgets_and_empty_inputs() -> None:

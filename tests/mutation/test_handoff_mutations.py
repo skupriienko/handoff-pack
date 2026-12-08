@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from dataclasses import replace
 
-from agent_handoff_cascade.engine import verify_handoff_packet
-from agent_handoff_cascade.models import HandoffPacket
+from handoff_pack.engine import verify_handoff_packet
+from handoff_pack.models import HandoffPacket
 
 
 def test_mutation_tampered_payload_fails_hmac(signed_packet: HandoffPacket, sample_secret: str) -> None:

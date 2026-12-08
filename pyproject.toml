@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "agent-handoff-cascade"
-version = "1.0.0"
-description = "Zero-dependency Agent-Ops Context & Handoff Suite: HMAC-SHA256 Handoff Packets, L0-L4 Context-Cascade Knapsack Packer, Secret-Redacting Repo Bundler, and Symbios State Reconciliation"
+name = "handoff-pack"
+version = "1.0.1"
+description = "Prevent silent multi-agent failures at handoff boundaries: HMAC-SHA256 signed handoff packets, L0-L4 context-cascade knapsack packing, secret-redacting repo bundling, and Symbios contract reconciliation."
 readme = "README.md"
 authors = [
   { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -38,20 +38,20 @@ classifiers = [
 dependencies = []
 
 [project.scripts]
-agent-handoff-cascade = "agent_handoff_cascade.cli:main"
-agent-handoff-cascade-mcp = "agent_handoff_cascade.mcp_server:main"
+handoff-pack = "handoff_pack.cli:main"
+handoff-pack-mcp = "handoff_pack.mcp_server:main"
 
 [project.urls]
 Homepage = "https://skupriienko.github.io/"
-Repository = "https://github.com/skupriienko/agent-handoff-cascade"
+Repository = "https://github.com/skupriienko/handoff-pack"
 Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
-Issues = "https://github.com/skupriienko/agent-handoff-cascade/issues"
+Issues = "https://github.com/skupriienko/handoff-pack/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-agent_handoff_cascade = ["py.typed"]
+handoff_pack = ["py.typed"]
 
 [tool.pytest.ini_options]
 minversion = "8.0"

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from agent_handoff_cascade.engine import (
+from handoff_pack.engine import (
     bundle_repo_context,
     detect_handoff_cycles,
     pack_context_cascade,
@@ -11,8 +11,8 @@ from agent_handoff_cascade.engine import (
     sign_handoff_packet,
     verify_handoff_packet,
 )
-from agent_handoff_cascade.license_guard import LicenseStatus, check_license
-from agent_handoff_cascade.models import (
+from handoff_pack.license_guard import LicenseStatus, check_license
+from handoff_pack.models import (
     CascadeLayer,
     ContextItem,
     HandoffPacket,
@@ -24,7 +24,7 @@ from agent_handoff_cascade.models import (
     ValidationFinding,
 )
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "CascadeLayer",

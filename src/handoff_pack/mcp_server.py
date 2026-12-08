@@ -1,4 +1,4 @@
-"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for agent-handoff-cascade."""
+"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for handoff-pack."""
 
 from __future__ import annotations
 
@@ -7,8 +7,8 @@ import sys
 from pathlib import Path
 from typing import Any, TextIO
 
-from agent_handoff_cascade import __version__
-from agent_handoff_cascade.engine import (
+from handoff_pack import __version__
+from handoff_pack.engine import (
     bundle_repo_context,
     detect_handoff_cycles,
     pack_context_cascade,
@@ -16,7 +16,7 @@ from agent_handoff_cascade.engine import (
     sign_handoff_packet,
     verify_handoff_packet,
 )
-from agent_handoff_cascade.models import CascadeLayer, ContextItem, HandoffPacket
+from handoff_pack.models import CascadeLayer, ContextItem, HandoffPacket
 
 PROTOCOL_VERSION = "2026-07-28"
 MAX_MESSAGE_BYTES = 4 * 1024 * 1024  # 4 MiB guard
@@ -181,7 +181,7 @@ def handle_request(msg: dict[str, Any]) -> dict[str, Any] | None:
             {
                 "protocolVersion": PROTOCOL_VERSION,
                 "capabilities": {"tools": {"listChanged": False}},
-                "serverInfo": {"name": "agent-handoff-cascade", "version": __version__},
+                "serverInfo": {"name": "handoff-pack", "version": __version__},
             },
         )
 
@@ -248,7 +248,7 @@ def serve_stdio(stdin: TextIO = sys.stdin, stdout: TextIO = sys.stdout) -> int:
 
 
 def main() -> int:
-    """Entry point for agent-handoff-cascade-mcp."""
+    """Entry point for handoff-pack-mcp."""
     return serve_stdio()
 
 

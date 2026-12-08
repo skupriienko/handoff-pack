@@ -2,11 +2,11 @@
 
 ## Reporting a Vulnerability
 
-We take the security of `agent-handoff-cascade` seriously. If you discover a security vulnerability, please **do not** open a public GitHub issue.
+We take the security of `handoff-pack` seriously. If you discover a security vulnerability, please **do not** open a public GitHub issue.
 
 Instead, please report it privately via **GitHub Security Advisories**:
 
-- Report URL: `https://github.com/skupriienko/agent-handoff-cascade/security/advisories/new`
+- Report URL: `https://github.com/skupriienko/handoff-pack/security/advisories/new`
 
 Please include:
 - A clear description of the vulnerability and its potential impact.

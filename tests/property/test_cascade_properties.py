@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from agent_handoff_cascade.engine import detect_handoff_cycles, pack_context_cascade
-from agent_handoff_cascade.models import CascadeLayer, ContextItem
+from handoff_pack.engine import detect_handoff_cycles, pack_context_cascade
+from handoff_pack.models import CascadeLayer, ContextItem
 
 
 def test_property_cascade_never_exceeds_budget_when_l0_fits() -> None:

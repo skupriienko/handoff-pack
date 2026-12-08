@@ -1,4 +1,4 @@
-"""OSS Apache-2.0 license status for agent-handoff-cascade."""
+"""OSS Apache-2.0 license status for handoff-pack."""
 
 from __future__ import annotations
 

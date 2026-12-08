@@ -1,11 +1,11 @@
-"""Shared fixtures for agent-handoff-cascade test suite."""
+"""Shared fixtures for handoff-pack test suite."""
 
 from __future__ import annotations
 
 import pytest
 
-from agent_handoff_cascade.engine import sign_handoff_packet
-from agent_handoff_cascade.models import HandoffPacket
+from handoff_pack.engine import sign_handoff_packet
+from handoff_pack.models import HandoffPacket
 
 
 @pytest.fixture

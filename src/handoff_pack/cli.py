@@ -1,4 +1,4 @@
-"""Command-line interface for agent-handoff-cascade."""
+"""Command-line interface for handoff-pack."""
 
 from __future__ import annotations
 
@@ -9,20 +9,20 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from agent_handoff_cascade import __version__
-from agent_handoff_cascade.engine import (
+from handoff_pack import __version__
+from handoff_pack.engine import (
     bundle_repo_context,
     detect_handoff_cycles,
     pack_context_cascade,
     reconcile_symbios_contracts,
     verify_handoff_packet,
 )
-from agent_handoff_cascade.models import CascadeLayer, ContextItem, HandoffPacket
+from handoff_pack.models import CascadeLayer, ContextItem, HandoffPacket
 
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="agent-handoff-cascade",
+        prog="handoff-pack",
         description="Agent-Ops Context & Handoff Suite (Handoff, Context-Cascade, Repo-Bundler, Symbios)",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -76,7 +76,7 @@ def _packet_from_dict(data: dict[str, Any]) -> HandoffPacket:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Entry point for agent-handoff-cascade CLI."""
+    """Entry point for handoff-pack CLI."""
     parser = _build_parser()
     args = parser.parse_args(argv)
 
@@ -85,7 +85,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.as_json:
             print(json.dumps(payload))
         else:
-            print(f"agent-handoff-cascade {__version__} OK")
+            print(f"handoff-pack {__version__} OK")
         return 0
 
     if args.command == "verify-handoff":

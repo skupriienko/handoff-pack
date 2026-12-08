@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from agent_handoff_cascade.engine import (
+from handoff_pack.engine import (
     bundle_repo_context,
     detect_handoff_cycles,
     pack_context_cascade,
@@ -12,8 +12,8 @@ from agent_handoff_cascade.engine import (
     redact_secrets,
     verify_handoff_packet,
 )
-from agent_handoff_cascade.license_guard import check_license
-from agent_handoff_cascade.models import CascadeLayer, ContextItem, HandoffPacket
+from handoff_pack.license_guard import check_license
+from handoff_pack.models import CascadeLayer, ContextItem, HandoffPacket
 
 
 def test_signed_handoff_verifies_within_ttl_and_scope(signed_packet: HandoffPacket, sample_secret: str) -> None:

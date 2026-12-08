@@ -8,9 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from agent_handoff_cascade import cli
-from agent_handoff_cascade.mcp_server import PROTOCOL_VERSION, serve_stdio
-from agent_handoff_cascade.models import HandoffPacket
+from handoff_pack import cli
+from handoff_pack.mcp_server import PROTOCOL_VERSION, serve_stdio
+from handoff_pack.models import HandoffPacket
 
 
 def test_cli_all_subcommands(
