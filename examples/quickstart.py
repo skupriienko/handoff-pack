@@ -71,7 +71,7 @@ def main() -> None:
     # 4. Deterministic Repo Bundling with Secret Redaction
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        (root / "app.py").write_text('API_KEY = "sk-demo1234567890abcdef"\nprint("ok")\n', encoding="utf-8")
+        (root / "app.py").write_text('API_KEY = "EXAMPLE_PLACEHOLDER_TOKEN"\nprint("ok")\n', encoding="utf-8")
         bundle = bundle_repo_context(root, max_bytes=8192)
         assert bundle.file_count == 1
         assert bundle.redaction_count == 1
