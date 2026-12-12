@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=75.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "handoff-pack"
-version = "1.0.1"
+version = "1.0.2"
 description = "Prevent silent multi-agent failures at handoff boundaries: HMAC-SHA256 signed handoff packets, L0-L4 context-cascade knapsack packing, secret-redacting repo bundling, and Symbios contract reconciliation."
 readme = "README.md"
 authors = [
