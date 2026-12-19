@@ -7,10 +7,7 @@ from handoff_pack.models import CascadeLayer, ContextItem
 
 
 def test_property_cascade_never_exceeds_budget_when_l0_fits() -> None:
-    items = [
-        ContextItem(f"l0-{i}", CascadeLayer.L0_SYSTEM, "X" * 16, priority=1.0)
-        for i in range(2)
-    ] + [
+    items = [ContextItem(f"l0-{i}", CascadeLayer.L0_SYSTEM, "X" * 16, priority=1.0) for i in range(2)] + [
         ContextItem(f"l3-{i}", CascadeLayer(1 + (i % 4)), "Y" * (12 + i * 4), priority=float(i % 5 + 1))
         for i in range(15)
     ]
